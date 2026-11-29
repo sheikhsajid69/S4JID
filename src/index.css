@@ -663,7 +663,7 @@ button {
   margin-right: 0.5em;
 }
 
-/* Center portrait card */
+/* Center portrait image */
 .exp-grid__image-wrap {
   position: relative;
   width: clamp(14.5rem, 18.5vw, 18.5rem);
@@ -686,30 +686,12 @@ button {
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(221, 91, 0, 0.20),
+    rgba(221, 91, 0, 0.22),
     transparent 70%
   );
   filter: blur(36px);
   pointer-events: none;
   z-index: 0;
-}
-
-.exp-grid__image-card {
-  position: relative;
-  z-index: 1;
-  border-radius: 1.5rem;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 
-    0 24px 60px -12px rgba(0, 0, 0, 0.7),
-    0 4px 16px -2px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
-.exp-grid__image-card:hover {
-  transform: scale(1.02);
 }
 
 .exp-grid__image {
@@ -718,31 +700,31 @@ button {
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  filter: contrast(1.02) brightness(0.94);
-  transition: filter 0.3s ease;
+  object-position: top center;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
 }
 
-/* Halftone portrait in light mode */
+.exp-grid__image-wrap:hover .exp-grid__image {
+  transform: scale(1.02);
+}
+
+/* Portrait glow in light mode */
 .theme-paper-light .exp-grid__image-glow {
   background: radial-gradient(
     ellipse at center,
-    rgba(221, 91, 0, 0.12),
+    rgba(221, 91, 0, 0.14),
     transparent 70%
   );
   filter: blur(32px);
 }
 
-.theme-paper-light .exp-grid__image-card {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.09);
-  box-shadow: 
-    0 20px 48px -12px rgba(0, 0, 0, 0.08),
-    0 4px 12px -2px rgba(0, 0, 0, 0.03),
-    0 0 0 1px rgba(255, 255, 255, 0.9) inset;
-}
-
 .theme-paper-light .exp-grid__image {
-  filter: none;
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.2));
 }
 
 /* Mobile: collapse to single column */
@@ -780,7 +762,7 @@ button {
   }
 
   .exp-grid__image-wrap {
-    width: clamp(8.5rem, 36vw, 10.5rem);
+    width: clamp(8.5rem, 36vw, 11rem);
     margin: 0 auto;
   }
 
@@ -795,19 +777,12 @@ button {
     filter: blur(20px);
   }
 
-  .exp-grid__image-card {
-    border-radius: 1.25rem;
-    box-shadow: 
-      0 14px 32px -6px rgba(0, 0, 0, 0.5),
-      0 2px 6px -1px rgba(0, 0, 0, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  .exp-grid__image {
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
   }
 
-  .theme-paper-light .exp-grid__image-card {
-    box-shadow: 
-      0 12px 28px -6px rgba(0, 0, 0, 0.08),
-      0 2px 6px -1px rgba(0, 0, 0, 0.03),
-      0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+  .theme-paper-light .exp-grid__image {
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.16));
   }
 }
 
